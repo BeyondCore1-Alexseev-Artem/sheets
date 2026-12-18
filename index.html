@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru" data-storage="local"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19122c"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BC Таблицы">
+<title>BEYOND CORE · Таблицы</title>
+<link rel="manifest" href="app.webmanifest?v=5"><link rel="icon" href="icons/favicon.png?v=5" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css"></head>
+<body>
+<header class="top editor-only">
+  <div class="brand"><img class="mark" src="icons/mark.png?v=5" alt="" width="42" height="42"><div class="brand-wordmark">BEYOND CORE<small>ТАБЛИЦЫ</small></div></div>
+  <div class="heading"><input id="title" aria-label="Название книги" maxlength="100"><span id="saveState" aria-live="polite"></span></div>
+  <button id="theme" class="quiet" title="Переключить тему" aria-label="Переключить тему">◐</button>
+  <button id="books" class="top-button">Мои книги</button><button id="export" class="primary">Экспорт</button>
+  <button id="mobileMenu" class="mobile-only quiet" type="button" aria-label="Меню редактора" aria-haspopup="true" aria-expanded="false">⋯</button>
+</header>
+<nav class="menu editor-only" aria-label="Меню редактора">
+  <button data-menu="file">Файл</button><button data-menu="edit">Правка</button><button data-menu="view">Вид</button><button data-menu="insert">Вставка</button><button data-menu="format">Формат</button><button data-menu="data">Данные</button><button data-menu="help">Справка</button>
+</nav>
+<div class="tools editor-only" id="tools" aria-label="Панель инструментов">
+  <div class="group"><button data-act="undo" title="Отменить (Ctrl/⌘+Z)" aria-label="Отменить">↶</button><button data-act="redo" title="Повторить (Ctrl/⌘+Shift+Z)" aria-label="Повторить">↷</button></div>
+  <div class="group"><select id="numberFormat" aria-label="Числовой формат"><option value="">Общий</option><option value="number">Число</option><option value="money">Рубли</option><option value="percent">Процент</option></select><select id="size" aria-label="Размер шрифта"><option>13</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>22</option></select></div>
+  <div class="group"><button data-act="bold" title="Полужирный" aria-label="Полужирный"><b>Ж</b></button><button data-act="italic" title="Курсив" aria-label="Курсив"><i>К</i></button><button data-act="underline" title="Подчёркнутый" aria-label="Подчёркнутый"><u>Ч</u></button><label class="picker" title="Цвет текста">А<input type="color" id="ink" aria-label="Цвет текста" value="#462990"></label><label class="picker fill" title="Цвет заливки">▧<input type="color" id="fill" aria-label="Цвет заливки" value="#eee5ff"></label></div>
+  <div class="group"><select id="align" aria-label="Выравнивание"><option value="">Выравнивание</option><option value="left">По левому краю</option><option value="center">По центру</option><option value="right">По правому краю</option></select><button data-act="sum" title="Вставить сумму" aria-label="Вставить сумму">Σ</button><button data-act="search" title="Поиск" aria-label="Поиск">⌕</button></div>
+</div>
+<form class="editor-only" id="formulaBar"><input id="address" aria-label="Адрес ячейки или диапазона" value="A1"><span class="fx" aria-hidden="true">ƒx</span><input id="formula" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Значение или формула"><button aria-label="Применить формулу" title="Применить">✓</button></form>
+<main class="editor-only" id="grid" tabindex="0" aria-label="Электронная таблица"><table id="table" aria-label="Ячейки листа"></table></main>
+<footer class="editor-only">
+<div class="mobile-only mobile-tabs"><button id="mobileSheets" type="button" aria-haspopup="dialog"><span class="layers-icon" aria-hidden="true">▤</span><span id="mobileSheetName"></span><span class="mobile-chevron" aria-hidden="true"></span></button><button id="mobileAddSheet" type="button" aria-label="Добавить лист">＋</button></div>
+<div class="mobile-only touch-tools" aria-label="Инструменты для телефона">
+  <button id="mobileEdit" type="button"><span aria-hidden="true">ƒx</span>Изменить</button>
+  <button id="mobileRange" type="button" aria-pressed="false"><span aria-hidden="true">▣</span>Диапазон</button>
+  <button id="mobileFormat" type="button" aria-controls="tools" aria-expanded="false"><span aria-hidden="true">Аа</span>Формат</button>
+  <button id="mobileUndo" type="button"><span aria-hidden="true">↶</span>Отменить</button>
+</div>
+<div id="tabbar"><button id="addSheet" title="Добавить лист" aria-label="Добавить лист">＋</button><div id="tabs"></div></div><div class="status"><span id="stats"></span><select id="zoom" aria-label="Масштаб"><option>75%</option><option selected>100%</option><option>125%</option><option>150%</option></select></div></footer>
+<main id="home" hidden>
+  <div class="home-shell">
+    <header class="home-top">
+      <div class="brand"><img class="mark" src="icons/mark.png?v=5" alt="" width="42" height="42"><div>BEYOND CORE<small>ТАБЛИЦЫ</small></div></div>
+      <button id="homeInstall" class="home-quiet" type="button">Установить</button>
+    </header>
+    <div class="home-content">
+      <div class="home-heading">
+        <h1>Мои файлы</h1>
+        <div class="home-actions"><button class="home-quiet" id="homeImport" type="button">Импорт</button><button class="home-quiet" id="homeBackup" type="button" aria-label="Скачать все книги" title="Скачать все книги">Резервная копия</button><button class="home-primary" id="homeNew" type="button">＋ Новая таблица</button></div>
+      </div>
+      <label class="home-search"><span aria-hidden="true">⌕</span><input id="homeSearch" aria-label="Поиск по файлам" placeholder="Поиск по файлам" type="search" autocomplete="off"></label>
+      <div class="home-controls">
+        <div class="home-filters" aria-label="Файлы">
+          <button type="button" data-home-filter="all" aria-pressed="true">Все файлы</button><button type="button" data-home-filter="starred" aria-pressed="false">Избранное</button>
+        </div>
+        <div class="home-options">
+          <select id="homeSort" aria-label="Сортировка файлов"><option value="recent">Недавно открытые</option><option value="modified">По изменению</option><option value="name">По названию</option></select>
+          <button id="homeLayout" class="home-quiet" type="button" aria-label="Показать плиткой" aria-pressed="false">▦</button>
+        </div>
+      </div>
+      <div id="libraryStatus" class="library-status" aria-live="polite"></div>
+      <ul id="fileList" class="file-list" aria-label="Список файлов"></ul>
+    </div>
+  </div>
+</main>
+<div id="popup" hidden></div>
+<dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="Закрыть">×</button></div><div id="modalBody"></div></dialog>
+<input type="file" id="upload" accept=".xlsx,.xlsm,.csv,.tsv,.json" multiple hidden>
+<div id="toast" role="status" hidden></div>
+<script src="engine.js"></script><script src="workbook.js"></script><script src="home.js"></script><script src="app.js"></script>
+</body></html>
